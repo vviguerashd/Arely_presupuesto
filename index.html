@@ -41,6 +41,9 @@ h2{font-weight:700;font-size:26px;text-transform:uppercase;letter-spacing:.02em;
 .config{display:grid;gap:14px}
 .stage{position:relative;background:var(--stage);border:1px solid var(--line);height:min(58vh,520px);min-height:340px;touch-action:none;overflow:hidden}
 .stage canvas{display:block;width:100%;height:100%}
+.tip3d{position:absolute;left:10px;top:10px;font:500 13px var(--body);color:#24201b;background:#f6d9a8;padding:5px 10px;border-radius:999px;box-shadow:0 0 0 0 rgba(246,180,90,.6);animation:latido 2.2s ease-out infinite;pointer-events:none}
+@keyframes latido{0%{box-shadow:0 0 0 0 rgba(246,180,90,.55)}70%{box-shadow:0 0 0 12px rgba(246,180,90,0)}100%{box-shadow:0 0 0 0 rgba(246,180,90,0)}}
+@media (prefers-reduced-motion:reduce){.tip3d{animation:none}}
 .hint{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--sheet);padding:3px 8px;border:1px solid var(--line);pointer-events:none}
 .fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)}
 .grupos{display:grid;gap:12px}
@@ -199,7 +202,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);border-top:2px 
 
   <section class="cond">
     <h2>Condiciones</h2>
-    <p>Estimado con variación de ±20%. El precio final se confirma después de medir en sitio y validar materiales. El mueble con puertas corredizas se cotiza al confirmar el herraje.</p>
+    <p>Estimado con variación de ±20%. El precio final se confirma después de medir en sitio y validar materiales.</p>
     <p>Anticipo del 50% para comprar material e iniciar. El resto se liquida al terminar la instalación.</p>
     <p>La luz se conecta a un contacto existente con una sola clavija. No incluye trabajos eléctricos ni ranurar el muro.</p>
     <p>Las alturas de repisas y mueble se ajustan contigo en la visita. Datos bancarios disponibles a solicitud.</p>
@@ -239,7 +242,7 @@ const COT = {
     puertas:    {t:"Tres puertas", nombre:"Mueble flotante de 1.80 m · tres puertas", detalle:"3 módulos de 60 cm en MDF nogal, 6 bisagras de cierre lento, anclaje francés", importe:7648},
     hueco:      {t:"Hueco central", nombre:"Mueble flotante de 1.80 m · hueco central", detalle:"3 módulos de 60 cm en MDF nogal, módulo central abierto con división, 2 puertas con cierre lento, anclaje francés", importe:7544},
     cajones:    {t:"Tres cajones", nombre:"Mueble flotante de 1.80 m · tres cajones", detalle:"3 módulos de 60 cm en MDF nogal, un cajón por módulo con correderas de cierre suave, anclaje francés", importe:8785},
-    corredizas: {t:"Corredizas", nombre:"Mueble flotante de 1.80 m · puertas corredizas", detalle:"3 módulos de 60 cm en MDF nogal, 2 puertas corredizas sobre riel, anclaje francés", importe:null}
+    corredizas: {t:"Corredizas", nombre:"Mueble flotante de 1.80 m · puertas corredizas", detalle:"3 módulos de 60 cm en MDF nogal, 2 puertas corredizas sobre riel de aluminio, anclaje francés", importe:8856}
   }
 };
 const fmt = n => "$" + Math.round(n).toLocaleString("es-MX");
@@ -308,20 +311,71 @@ pinta();
   box(fijos,0.1,0.16,0.1,px-0.5,1.05,0.07,M(0xd8d2c6));box(fijos,0.16,0.04,0.12,px+PW+0.3,1.40,0.06,M(0x2e2a26));
   const ledMat=new THREE.MeshStandardMaterial({color:0xffd9a8,emissive:0xffb766,emissiveIntensity:1.8});
   const glows=[];
+  const frontMat=new THREE.MeshStandardMaterial({color:0x5a3a24,roughness:.45,emissive:0xffc070,emissiveIntensity:0});
+  const clickables=[], tweens=[]; let yaToco=false, pulsoHasta=0, loopOn=false, hoverObj=null;
+  const tip=document.createElement('div'); tip.className='tip3d'; tip.hidden=true; stage.appendChild(tip);
+  function arrancaPulso(){pulsoHasta=performance.now()+20000; loop();}
+  function loop(){ if(loopOn) return; loopOn=true; requestAnimationFrame(paso); }
+  function paso(now){
+    let sigue=false;
+    for(let i=tweens.length-1;i>=0;i--){const tw=tweens[i];const k=Math.min(1,(now-tw.t0)/380),e=1-Math.pow(1-k,3);
+      const v=tw.a+(tw.b-tw.a)*e; if(tw.c.prop==='ry') tw.c.g.rotation.y=v; else tw.c.g.position[tw.c.prop]=v; if(k<1) sigue=true; else tweens.splice(i,1);}
+    if(!yaToco && now<pulsoHasta){ const f=(now%2200)/2200; frontMat.emissiveIntensity = f<0.35 ? 0.22*Math.sin(f/0.35*Math.PI) : 0; sigue=true; }
+    else if(!hoverObj) frontMat.emissiveIntensity=0;
+    render(); if(sigue) requestAnimationFrame(paso); else loopOn=false;
+  }
+  const ray=new THREE.Raycaster(), ptr=new THREE.Vector2();
+  function pick(ev){const r=R.domElement.getBoundingClientRect();ptr.set(((ev.clientX-r.left)/r.width)*2-1,-((ev.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ptr,cam);
+    const meshes=clickables.flatMap(c=>c.meshes);const hit=ray.intersectObjects(meshes,false)[0];return hit?clickables.find(c=>c.meshes.includes(hit.object)):null;}
+  let down=null;
+  R.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};});
+  R.domElement.addEventListener('pointerup',e=>{ if(!down) return; const mv=Math.hypot(e.clientX-down.x,e.clientY-down.y); down=null; if(mv>6) return;
+    const c=pick(e); if(!c) return; yaToco=true; frontMat.emissiveIntensity=0;
+    const desde = c.prop==='ry'?c.g.rotation.y:c.g.position[c.prop]; c.open=!c.open;
+    tweens.push({c,a:desde,b:c.open?c.abierto:c.cerrado,t0:performance.now()}); loop(); });
+  R.domElement.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse'||down) return; const c=pick(e);
+    if(c!==hoverObj){hoverObj=c; R.domElement.style.cursor=c?'pointer':''; if(yaToco||performance.now()>pulsoHasta){frontMat.emissiveIntensity=c?0.12:0; render();}} });
   function arma(){
     while(vars.children.length)vars.remove(vars.children[0]);
     glows.forEach(l=>S.remove(l));glows.length=0;
+    clickables.length=0; tweens.length=0;
     if(sel.mueble==='si'){
-      const mx=WW/2-0.9,my=0.30,mh=0.35,md=0.38,dark=M(0x3f2818,{roughness:.6});
-      box(vars,1.8,mh,md,mx,my,0.012,nog);
-      const linea=(x,y,w,hh)=>box(vars,w,hh,0.004,x,y,0.012+md,dark,false);
-      if(sel.estilo==='puertas'){[0.6,1.2].forEach(dx=>linea(mx+dx-0.003,my+0.01,0.006,mh-0.02));}
-      else if(sel.estilo==='hueco'){box(vars,0.56,mh-0.05,0.02,mx+0.62,my+0.025,0.012+md-0.019,M(0x1c130c),false);box(vars,0.012,mh-0.05,md-0.03,mx+0.894,my+0.025,0.03,nog);
-           [0.6,1.2].forEach(dx=>linea(mx+dx-0.003,my+0.01,0.006,mh-0.02));}
-      else if(sel.estilo==='cajones'){[0.6,1.2].forEach(dx=>linea(mx+dx-0.003,my+0.01,0.006,mh-0.02));[0,0.6,1.2].forEach(dx=>linea(mx+dx+0.08,my+mh-0.035,0.44,0.012));}
-      else {box(vars,0.92,mh-0.02,0.018,mx+0.02,my+0.01,0.012+md,nog);box(vars,0.92,mh-0.02,0.018,mx+0.86,my+0.01,0.012+md+0.02,nog);
-           linea(mx+0.86,my+0.01,0.006,mh-0.02);}
+      const mx=WW/2-0.9,my=0.30,mh=0.35,md=0.38,t=0.015,fd=0.018,cz=0.035,zf=cz+md-fd;
+      const inner=M(0x24170d,{roughness:.9}), metal=M(0x2a2622,{roughness:.4,metalness:.6});
+      // cuerpo hueco por módulos
+      box(vars,1.8,t,md-fd,mx,my+mh-t,cz,nog); box(vars,1.8,t,md-fd,mx,my,cz,nog);
+      [0,0.6,1.2,1.8].forEach(dx=>box(vars,t,mh-2*t,md-fd,mx+dx-(dx===1.8?t:(dx===0?0:t/2)),my+t,cz,nog));
+      box(vars,1.8,mh-2*t,0.006,mx,my+t,cz,inner);
+      const front=(w,hh)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,hh,fd),frontMat);m.castShadow=true;m.receiveShadow=true;return m;};
+      function puerta(i,izq){
+        const x0=mx+i*0.6, g=new THREE.Group(); g.position.set(izq?x0+0.003:x0+0.597,my+0.005,zf); vars.add(g);
+        const f=front(0.594,mh-0.01); f.position.set(izq?0.297:-0.297,(mh-0.01)/2,fd/2); g.add(f);
+        const j=new THREE.Mesh(new THREE.BoxGeometry(0.012,0.12,0.012),metal); j.position.set(izq?0.56:-0.56,(mh-0.01)/2,fd+0.006); g.add(j);
+        clickables.push({g,meshes:[f,j],prop:'ry',cerrado:0,abierto:izq?-1.7:1.7,open:false,tipo:'puerta'});
+      }
+      function cajon(i){
+        const x0=mx+i*0.6, g=new THREE.Group(); g.position.set(x0,my,0); vars.add(g);
+        const f=front(0.594,mh-0.01); f.position.set(0.3,mh/2,zf+fd/2); g.add(f);
+        const j=new THREE.Mesh(new THREE.BoxGeometry(0.30,0.012,0.012),metal); j.position.set(0.3,mh-0.05,zf+fd+0.006); g.add(j);
+        const fondo=new THREE.Mesh(new THREE.BoxGeometry(0.54,0.01,md-0.06),inner); fondo.position.set(0.3,t+0.02,cz+(md-0.06)/2+0.02); g.add(fondo);
+        [0.035,0.565].forEach(x=>{const s=new THREE.Mesh(new THREE.BoxGeometry(0.012,mh-0.09,md-0.06),nog);s.position.set(x,t+0.02+(mh-0.09)/2,cz+(md-0.06)/2+0.02);g.add(s);});
+        clickables.push({g,meshes:[f,j],prop:'z',cerrado:0,abierto:0.28,open:false,tipo:'cajón'});
+      }
+      if(sel.estilo==='puertas'){puerta(0,true);puerta(1,true);puerta(2,false);}
+      else if(sel.estilo==='hueco'){puerta(0,true);puerta(2,false);box(vars,0.6-t,t,md-fd-0.02,mx+0.6+t/2,my+mh/2-t/2,cz+0.01,nog);}
+      else if(sel.estilo==='cajones'){cajon(0);cajon(1);cajon(2);}
+      else {
+        [[0.02,0,0.82],[0.86,fd+0.004,-0.82]].forEach(([dx,dz,mov])=>{
+          const g=new THREE.Group(); g.position.set(mx+dx,my+0.005,zf+dz); vars.add(g);
+          const f=front(0.92,mh-0.01); f.position.set(0.46,(mh-0.01)/2,fd/2); g.add(f);
+          const j=new THREE.Mesh(new THREE.BoxGeometry(0.012,0.12,0.012),metal); j.position.set(mov>0?0.86:0.06,(mh-0.01)/2,fd+0.006); g.add(j);
+          clickables.push({g,meshes:[f,j],prop:'x',cerrado:g.position.x,abierto:g.position.x+mov,open:false,tipo:'puerta'});
+        });
+      }
     }
+    tip.hidden = sel.mueble!=='si';
+    tip.textContent = sel.estilo==='cajones' ? 'Toca los cajones para abrirlos' : 'Toca las puertas para abrirlas';
+    if(sel.mueble==='si' && !yaToco) arrancaPulso();
     muro.material=sel.lime==='si'?wallLime:wall;
     const on=sel.luz==='si';
     hemi.intensity=on?.45:.75;sun.intensity=on?.35:.7;
