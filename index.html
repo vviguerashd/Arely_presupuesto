@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muro de TV · Arely</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Propuesta de Estudio Maderax: muro de TV con lambrín, repisas y mueble flotante.">
+<meta property="og:title" content="Muro de TV · Propuesta Estudio Maderax">
+<meta property="og:description" content="Arma tu muro y ve el precio al momento.">
+<meta property="og:image" content="img/proyecto-similar.webp">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Propuesta de cliente: configurador arriba (3D + opciones + total vivo), detalle y pasos abajo */
+:root{
+  --paper:#f3f0ea; --sheet:#fbfaf7; --ink:#24201b; --muted:#6c6458; --line:#d6cfc3;
+  --brass:#9a7330; --nogal:#5a3a24; --stage:#e9e4db; --btn:#24201b; --btnfg:#f3f0ea; --sel:#5a3a24; --selfg:#f3f0ea;
+  --display:"Saira Condensed","Arial Narrow",sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#171512; --sheet:#1f1c18; --ink:#ece6dc; --muted:#a59d90; --line:#3b362f;
+  --brass:#d1a65c; --nogal:#c79a6c; --stage:#24211d; --btn:#ece6dc; --btnfg:#171512; --sel:#c79a6c; --selfg:#171512; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#171512; --sheet:#1f1c18; --ink:#ece6dc; --muted:#a59d90; --line:#3b362f;
+  --brass:#d1a65c; --nogal:#c79a6c; --stage:#24211d; --btn:#ece6dc; --btnfg:#171512; --sel:#c79a6c; --selfg:#171512; color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px}
+.wrap > *{min-width:0}
+h1,h2,h3{font-family:var(--display);line-height:1;margin:0;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(36px,9vw,60px);text-transform:uppercase}
+h2{font-weight:700;font-size:26px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:12px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.intro{display:grid;gap:10px}
+.intro p{margin:0;color:var(--muted);max-width:58ch}
+.ficha{display:flex;flex-wrap:wrap;gap:4px 20px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.ficha b{color:var(--ink);font-weight:500}
+/* configurador */
+.config{display:grid;gap:14px}
+.stage{position:relative;background:var(--stage);border:1px solid var(--line);height:min(58vh,520px);min-height:340px;touch-action:none;overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:10px;bottom:10px;font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--sheet);padding:3px 8px;border:1px solid var(--line);pointer-events:none}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)}
+.grupos{display:grid;gap:12px}
+.grupo{display:grid;gap:6px}
+.grupo > span{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{font:500 15px var(--body);min-height:46px;padding:6px 10px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-align:center;line-height:1.2}
+.seg button small{display:block;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px}
+.seg button[aria-pressed="true"]{background:var(--sel);color:var(--selfg);border-color:var(--sel)}
+.seg button[aria-pressed="true"] small{color:var(--selfg);opacity:.8}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.seg button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:2px solid var(--ink);padding-top:12px;flex-wrap:wrap}
+.total span{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.total b{font-family:var(--display);font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+/* opciones */
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.opciones button{all:unset;box-sizing:border-box;background:var(--sheet);padding:14px;display:grid;gap:4px;cursor:pointer;min-width:0}
+.opciones button:focus-visible{outline:2px solid var(--brass);outline-offset:-2px}
+.opciones button[aria-current="true"]{background:var(--sel);color:var(--selfg)}
+.opciones .l{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.opciones .p{font-family:var(--display);font-weight:700;font-size:28px;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:10px}
+td small{display:block;color:var(--muted);font-size:13px}
+tr.tot td{border-bottom:2px solid var(--ink);font-weight:600}
+.medidas{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.medidas div{background:var(--sheet);padding:12px 14px}
+.medidas b{display:block;font-family:var(--display);font-size:24px}
+.medidas span{font-size:13.5px;color:var(--muted)}
+.cond{display:grid;gap:8px;font-size:14.5px;color:var(--muted)}
+.luzinfo{display:grid;gap:8px;max-width:68ch}
+.similar figure{margin:0;display:grid;gap:8px}
+.similar img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.similar figcaption{font-size:14px;color:var(--muted)}
+.lime{display:grid;gap:18px;align-items:center}
+.lime-img{display:grid;gap:6px}
+.lime-img img{width:100%;max-width:420px;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--line);display:block}
+.lime-img span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.lime-txt{display:grid;gap:10px;max-width:58ch}
+.lime-txt p{margin:0;color:var(--muted)}
+
+.luzinfo p{margin:0;color:var(--muted)}
+.luzinfo b{color:var(--ink)}
+.cond p{margin:0}
+.pasos{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:p}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:auto 1fr;gap:12px;border-top:1px solid var(--line);padding-top:10px}
+.pasos li::before{content:counter(p);font-family:var(--display);font-weight:800;font-size:28px;color:var(--brass);line-height:1}
+.pasos b{display:block}
+.pasos span{font-size:14.5px;color:var(--muted)}
+.cta{background:var(--btn);color:var(--btnfg);padding:24px max(18px,4vw);display:grid;gap:14px}
+.cta h2{color:var(--btnfg);margin:0}
+.cta p{margin:0;opacity:.85}
+.cta a{display:block;text-align:center;font:600 16px var(--body);padding:14px;min-height:48px;text-decoration:none;border:1px solid var(--btnfg);color:var(--btnfg)}
+.cta a.wa{background:var(--btnfg);color:var(--btn)}
+footer{font-family:var(--mono);font-size:12px;color:var(--muted);border-top:2px solid var(--ink);padding-top:10px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+@media (min-width:860px){
+  .config{grid-template-columns:1.5fr 1fr;align-items:start}
+  .stage{height:520px}
+  .opciones{grid-template-columns:repeat(4,1fr)}
+  .pasos{grid-template-columns:repeat(4,1fr)}
+  .pasos li{grid-template-columns:1fr}
+  .cta{grid-template-columns:1.4fr 1fr;align-items:center}
+  .dos{display:grid;grid-template-columns:1.3fr 1fr;gap:32px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="intro">
+    <div class="eyebrow">Estudio Maderax · Propuesta · diciembre 2026</div>
+    <h1>Muro de TV con lambrín y repisas</h1>
+    <p>Arma tu muro: elige si quieres mueble flotante y luz en las repisas, y ve cómo cambia el modelo y el precio al momento. Gira el 3D con el dedo.</p>
+    <div class="ficha"><span>Para <b>Arely</b></span><span>Muro <b>348 × 221 cm</b></span><span>TV <b>65″</b></span><span>Vigencia <b>hasta 31 ene 2027</b></span></div>
+  </section>
+
+  <section class="config" aria-label="Configura tu muro">
+    <div class="stage" id="stage"><div class="hint" id="hint">Un dedo gira · dos dedos acercan</div></div>
+    <div class="grupos">
+      <div class="grupo"><span>Mueble flotante</span>
+        <div class="seg" data-key="mueble">
+          <button type="button" data-v="no">Sin mueble<small>panel + repisas</small></button>
+          <button type="button" data-v="si">Con mueble<small>1.80 m flotante</small></button>
+        </div></div>
+      <div class="grupo"><span>Estilo del mueble</span>
+        <div class="seg" data-key="estilo">
+          <button type="button" data-v="puertas">Tres puertas<small>abatibles, cierre lento</small></button>
+          <button type="button" data-v="hueco">Hueco central<small>2 puertas + división</small></button>
+          <button type="button" data-v="cajones">Tres cajones<small>correderas cierre suave</small></button>
+          <button type="button" data-v="corredizas">Corredizas<small>2 puertas de riel</small></button>
+        </div></div>
+      <div class="grupo"><span>Luz en las repisas</span>
+        <div class="seg" data-key="luz">
+          <button type="button" data-v="no">Sin luz</button>
+          <button type="button" data-v="si">Con luz<small>LED cálida</small></button>
+        </div></div>
+      <div class="grupo"><span>Muro visible</span>
+        <div class="seg" data-key="lime">
+          <button type="button" data-v="no">Como está</button>
+          <button type="button" data-v="si">Limewash<small>dos tonos en cruz</small></button>
+        </div></div>
+      <div class="total" aria-live="polite"><span>Tu selección</span><b id="total">$0</b></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Las 4 opciones</h2>
+    <div class="opciones" id="opciones"></div>
+  </section>
+
+  <section class="similar">
+    <h2>Proyecto similar</h2>
+    <figure><img src="img/proyecto-similar.webp" alt="Muro de TV terminado por Maderax: lambrín de madera en la esquina, muro en limewash y mueble flotante de nogal" width="1600" height="1265" loading="lazy">
+    <figcaption>Muro de TV realizado por Estudio Maderax en Pachuca: lambrín WPC, limewash a dos tonos y mueble flotante en nogal.</figcaption></figure>
+  </section>
+
+  <div class="dos">
+    <section>
+      <h2>Qué incluye tu selección</h2>
+      <table id="detalle"></table>
+    </section>
+    <section>
+      <h2>Medidas</h2>
+      <div class="medidas">
+        <div><b>190 × 221</b><span>Panel de lambrín de piso a techo, centrado en el muro</span></div>
+        <div><b>6 × 60 cm</b><span>Repisas flotantes de 25 de fondo, tres por lado, pegadas al panel</span></div>
+        <div><b>3 × 60 cm</b><span>Mueble flotante de 180 cm en tres módulos, centrado bajo la TV</span></div>
+        <div><b>19 cm</b><span>Margen libre en cada orilla del muro</span></div>
+        <div><b>≈ 4.2 m²</b><span>Superficie de lambrín del panel</span></div>
+        <div><b>≈ 3.5 m²</b><span>Muro visible a los costados, para limewash</span></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="lime">
+    <div class="lime-txt">
+      <h2>Qué es el limewash</h2>
+      <p>Es un efecto de pintura, no una pintura lisa. Mezclamos dos tonos y los aplicamos a mano con brocha, en trazos cruzados. El resultado es un muro con textura y movimiento, de aspecto mineral, que cambia según le pega la luz durante el día.</p>
+      <p>Junto al lambrín de madera le da al muro un fondo cálido y con profundidad, en lugar de un color plano.</p>
+    </div>
+  </section>
+
+  <section class="luzinfo">
+    <h2>Cómo se instala el mueble</h2>
+    <p>El mueble se fabrica en <b>tres módulos de 60 cm</b> que se unen en sitio. Así entra por cualquier puerta y queda perfectamente alineado. Se cuelga de un <b>anclaje francés</b>: un listón con corte en diagonal atornillado al muro, donde el mueble se asienta y queda firme, sin patas ni herrajes a la vista.</p>
+  </section>
+
+  <section class="luzinfo">
+    <h2>Cómo se conecta la luz</h2>
+    <p>Las repisas van pegadas al panel de lambrín. Cada tira de luz sale por la parte de atrás de su repisa y su cable corre escondido detrás del lambrín, entre el panel y el muro, hasta un solo punto abajo. Ahí las 6 tiras se conectan a una regleta oculta y <b>una sola clavija</b> va al contacto. No se ve ningún cable en el muro.</p>
+    <p>La luz es cálida, como en tus imágenes de referencia, y va debajo de cada repisa para iluminar lo que pongas en la de abajo.</p>
+  </section>
+
+  <section class="cond">
+    <h2>Condiciones</h2>
+    <p>Estimado con variación de ±20%. El precio final se confirma después de medir en sitio y validar materiales. El mueble con puertas corredizas se cotiza al confirmar el herraje.</p>
+    <p>Anticipo del 50% para comprar material e iniciar. El resto se liquida al terminar la instalación.</p>
+    <p>La luz se conecta a un contacto existente con una sola clavija. No incluye trabajos eléctricos ni ranurar el muro.</p>
+    <p>Las alturas de repisas y mueble se ajustan contigo en la visita. Datos bancarios disponibles a solicitud.</p>
+  </section>
+
+  <section>
+    <h2>Cómo seguimos</h2>
+    <ol class="pasos">
+      <li><div><b>Eliges tu opción</b><span>Mándanos por WhatsApp cuál te gustó, o qué ajustarías.</span></div></li>
+      <li><div><b>Visita de medición</b><span>Medimos tu muro y confirmamos alturas, contactos y acabados.</span></div></li>
+      <li><div><b>Anteproyecto final</b><span>Te mandamos el plano con medidas reales y el precio final.</span></div></li>
+      <li><div><b>Anticipo y fabricación</b><span>Fabricamos en el taller e instalamos en enero, en visitas de medio día.</span></div></li>
+    </ol>
+  </section>
+
+  <section class="cta">
+    <div style="display:grid;gap:8px"><h2>¿Cuál te late?</h2><p>Escríbenos tu opción y agendamos la visita.</p></div>
+    <div style="display:grid;gap:10px">
+      <a class="wa" id="wa" href="https://wa.me/525539141019" target="_blank" rel="noopener">WhatsApp · 55 3914 1019</a>
+      <a href="https://www.instagram.com/estudiomaderax/" target="_blank" rel="noopener">Instagram · @estudiomaderax</a>
+    </div>
+  </section>
+
+  <footer><span>Estudio Maderax · diseño en madera · Pachuca, Hgo.</span><span>Victor Hugo Vigueras Díaz · 553 914 1019</span><span>Oscar Ávila Pastén · 771 154 1113</span></footer>
+</div>
+
+<script>
+// ===== Datos de la cotización: lo único que se edita en el siguiente presupuesto =====
+const COT = {
+  conceptos: {
+    panel:   {nombre:"Panel de lambrín WPC de piso a techo", detalle:"190 cm lineales × $1,460 · pegado al muro", importe:2774},
+    repisas: {nombre:"6 repisas flotantes de 60 × 25 cm", detalle:"MDF nogal 18 mm con barniz semimate, pegadas al panel · $563 c/u", importe:3378},
+    lime:    {nombre:"Limewash en los costados del panel", detalle:"Área visible ≈ 3.5 m² · se cobra el mínimo de 5 m² × $86 · efecto limewash a dos tonos, aplicado a mano en cruz", importe:430},
+    luz:     {nombre:"Luz LED cálida en las 6 repisas", detalle:"Perfil de silicona con LED, cable oculto detrás del panel y una sola clavija", importe:2091}
+  },
+  mueble: {
+    puertas:    {t:"Tres puertas", nombre:"Mueble flotante de 1.80 m · tres puertas", detalle:"3 módulos de 60 cm en MDF nogal, 6 bisagras de cierre lento, anclaje francés", importe:7648},
+    hueco:      {t:"Hueco central", nombre:"Mueble flotante de 1.80 m · hueco central", detalle:"3 módulos de 60 cm en MDF nogal, módulo central abierto con división, 2 puertas con cierre lento, anclaje francés", importe:7544},
+    cajones:    {t:"Tres cajones", nombre:"Mueble flotante de 1.80 m · tres cajones", detalle:"3 módulos de 60 cm en MDF nogal, un cajón por módulo con correderas de cierre suave, anclaje francés", importe:8785},
+    corredizas: {t:"Corredizas", nombre:"Mueble flotante de 1.80 m · puertas corredizas", detalle:"3 módulos de 60 cm en MDF nogal, 2 puertas corredizas sobre riel, anclaje francés", importe:null}
+  }
+};
+const fmt = n => "$" + Math.round(n).toLocaleString("es-MX");
+const sel = {mueble:"si", estilo:"puertas", luz:"no", lime:"no"};
+function items(s){const l=[COT.conceptos.panel,COT.conceptos.repisas]; if(s.mueble==="si") l.push(COT.mueble[s.estilo]); if(s.luz==="si") l.push(COT.conceptos.luz); if(s.lime==="si") l.push(COT.conceptos.lime); return l;}
+function total(s){const it=items(s); if(it.some(c=>c.importe==null)) return null; return it.reduce((a,c)=>a+c.importe,0);}
+const fmtT = n => n==null ? "Por confirmar" : fmt(n);
+const OPC=[{mueble:"no",luz:"no",t:"Sin mueble · sin luz"},{mueble:"no",luz:"si",t:"Sin mueble · con luz"},{mueble:"si",luz:"no",t:"Con mueble · sin luz"},{mueble:"si",luz:"si",t:"Con mueble · con luz"}];
+function pinta(){
+  document.querySelectorAll('.seg').forEach(g=>{const k=g.dataset.key;g.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',String(sel[k]===b.dataset.v));if(k==='estilo')b.disabled=sel.mueble!=='si';});});
+  document.getElementById('total').textContent=fmtT(total(sel));
+  const o=document.getElementById('opciones');o.innerHTML='';
+  OPC.forEach(op=>{const s={...sel,mueble:op.mueble,luz:op.luz};const b=document.createElement('button');b.type='button';const cur=op.mueble===sel.mueble&&op.luz===sel.luz;b.setAttribute('aria-current',String(cur));
+    const t=op.mueble==='si'?op.t+' · '+COT.mueble[sel.estilo].t.toLowerCase():op.t;
+    b.innerHTML=`<span class="l">${t}</span><span class="p">${fmtT(total(s))}</span>`;b.onclick=()=>{sel.mueble=op.mueble;sel.luz=op.luz;pinta();escena&&escena();};o.appendChild(b);});
+  const d=document.getElementById('detalle');
+  let h='<tr><th>Concepto</th><th class="n">Importe</th></tr>';
+  items(sel).forEach(c=>{h+=`<tr><td>${c.nombre}<small>${c.detalle}</small></td><td class="n">${c.importe==null?'Por confirmar':fmt(c.importe)}</td></tr>`;});
+  const T=total(sel);
+  h+=`<tr class="tot"><td>Total</td><td class="n">${fmtT(T)}</td></tr>`;
+  if(T!=null) h+=`<tr><td>Anticipo para iniciar (50%)</td><td class="n">${fmt(T/2)}</td></tr>`;
+  d.innerHTML=h;
+  const txt=`Hola, vi la propuesta del muro de TV. Me interesa: ${sel.mueble==='si'?'con mueble ('+COT.mueble[sel.estilo].t.toLowerCase()+')':'sin mueble'}, ${sel.luz==='si'?'con luz':'sin luz'}${sel.lime==='si'?', con limewash':''}${T!=null?' ('+fmt(T)+')':''}.`;
+  document.getElementById('wa').href='https://wa.me/525539141019?text='+encodeURIComponent(txt);
+}
+let escena=null;
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;sel[g.dataset.key]=b.dataset.v;pinta();escena&&escena();}));
+pinta();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+  const stage=document.getElementById('stage');
+  function fail(m){const d=document.createElement('div');d.className='fallback';d.textContent=m;stage.appendChild(d);document.getElementById('hint').hidden=true;}
+  if(!window.THREE||!THREE.OrbitControls){fail('No se pudo cargar el modelo 3D. Las opciones y precios siguen funcionando.');return;}
+  let R;try{R=new THREE.WebGLRenderer({antialias:true});}catch(e){fail('Tu navegador no muestra modelos 3D. Las opciones y precios siguen funcionando.');return;}
+  R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;stage.prepend(R.domElement);
+  const S=new THREE.Scene();S.background=new THREE.Color(0xe9e4db);const cam=new THREE.PerspectiveCamera(45,1,.05,40);
+  const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.maxPolarAngle=Math.PI*.495;ctl.minDistance=1;ctl.maxDistance=8;ctl.screenSpacePanning=true;
+  const hemi=new THREE.HemisphereLight(0xfff6ea,0x8a7d6c,.75);S.add(hemi);
+  const sun=new THREE.DirectionalLight(0xfff1dc,.7);sun.position.set(1.5,3.5,4.5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+  Object.assign(sun.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:.5,far:12});sun.target.position.set(1.74,1,0.3);sun.shadow.camera.updateProjectionMatrix();S.add(sun,sun.target);
+  const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
+  const fijos=new THREE.Group(),vars=new THREE.Group();S.add(fijos,vars);
+  function box(g,w,h,d,x,y,z,m,sh=true){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x+w/2,y+h/2,z+d/2);b.castShadow=sh;b.receiveShadow=true;g.add(b);return b;}
+  const WW=3.48,H=2.21,Z=0.08;
+  const wall=M(0xeee9e1),wallLime=M(0xd8c2a0,{roughness:.97}),zoc=M(0x8a6240,{roughness:.6});
+  const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');g.fillStyle='#d9cdb8';g.fillRect(0,0,256,256);g.strokeStyle='#c7b99f';g.lineWidth=3;g.strokeRect(0,0,256,256);
+  const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(10,6);
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(6,3.6),new THREE.MeshStandardMaterial({map:tx,roughness:.6}));fl.rotation.x=-Math.PI/2;fl.position.set(1.74,0,1.6);fl.receiveShadow=true;fijos.add(fl);
+  const muro=box(fijos,WW+0.3,H+Z,0.15,-0.15,0,-0.15,wall);
+  box(fijos,0.15,H+Z,1.6,WW,0,0,M(0xe6e0d6));
+  box(fijos,WW,Z,0.012,0,0,0,zoc,false);
+  // panel de lambrín 190 cm centrado
+  const PW=1.90,px=(WW-PW)/2,woods=[M(0xb58556,{roughness:.7}),M(0xae7f50,{roughness:.7}),M(0xba8b5c,{roughness:.7})];
+  box(fijos,PW,H,0.006,px,Z,0.012,M(0x7a5536),false);
+  let i=0;for(let x=px+0.006;x+0.026<=px+PW;x+=0.155/4,i++)box(fijos,0.026,H,0.012,x,Z,0.018,woods[i%3]);
+  // TV 65"
+  box(fijos,1.43,0.82,0.03,WW/2-0.715,1.0,0.03,M(0x0d0d0f,{roughness:.2,metalness:.3}));
+  // repisas
+  const nog=M(0x5a3a24,{roughness:.45});const alturas=[1.05,1.40,1.75];
+  const repX=[px-0.6,px+PW];
+  repX.forEach(x=>alturas.forEach(y=>box(fijos,0.6,0.055,0.25,x,y-0.055,0,nog)));
+  // decoración mínima
+  box(fijos,0.1,0.16,0.1,px-0.5,1.05,0.07,M(0xd8d2c6));box(fijos,0.16,0.04,0.12,px+PW+0.3,1.40,0.06,M(0x2e2a26));
+  const ledMat=new THREE.MeshStandardMaterial({color:0xffd9a8,emissive:0xffb766,emissiveIntensity:1.8});
+  const glows=[];
+  function arma(){
+    while(vars.children.length)vars.remove(vars.children[0]);
+    glows.forEach(l=>S.remove(l));glows.length=0;
+    if(sel.mueble==='si'){
+      const mx=WW/2-0.9,my=0.30,mh=0.35,md=0.38,dark=M(0x3f2818,{roughness:.6});
+      box(vars,1.8,mh,md,mx,my,0.012,nog);
+      const linea=(x,y,w,hh)=>box(vars,w,hh,0.004,x,y,0.012+md,dark,false);
+      if(sel.estilo==='puertas'){[0.6,1.2].forEach(dx=>linea(mx+dx-0.003,my+0.01,0.006,mh-0.02));}
+      else if(sel.estilo==='hueco'){box(vars,0.56,mh-0.05,0.02,mx+0.62,my+0.025,0.012+md-0.019,M(0x1c130c),false);box(vars,0.012,mh-0.05,md-0.03,mx+0.894,my+0.025,0.03,nog);
+           [0.6,1.2].forEach(dx=>linea(mx+dx-0.003,my+0.01,0.006,mh-0.02));}
+      else if(sel.estilo==='cajones'){[0.6,1.2].forEach(dx=>linea(mx+dx-0.003,my+0.01,0.006,mh-0.02));[0,0.6,1.2].forEach(dx=>linea(mx+dx+0.08,my+mh-0.035,0.44,0.012));}
+      else {box(vars,0.92,mh-0.02,0.018,mx+0.02,my+0.01,0.012+md,nog);box(vars,0.92,mh-0.02,0.018,mx+0.86,my+0.01,0.012+md+0.02,nog);
+           linea(mx+0.86,my+0.01,0.006,mh-0.02);}
+    }
+    muro.material=sel.lime==='si'?wallLime:wall;
+    const on=sel.luz==='si';
+    hemi.intensity=on?.45:.75;sun.intensity=on?.35:.7;
+    if(on){repX.forEach(x=>alturas.forEach(y=>{box(vars,0.56,0.008,0.012,x+0.02,y-0.063,0.2,ledMat,false);
+      const l=new THREE.PointLight(0xffb870,0.65,1.1,2);l.position.set(x+0.3,y-0.09,0.16);S.add(l);glows.push(l);}));}
+    render();
+  }
+  escena=arma;
+  function render(){R.render(S,cam);}
+  function fit(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+    const k=cam.aspect<1.1?Math.min(2.0,1.25/cam.aspect):1;const t=new THREE.Vector3(WW/2,1.1,0.3);
+    if(!touched){cam.position.set(WW/2+0.9*k,1.45,0.3+3.4*k);ctl.target.copy(t);ctl.update();}render();}
+  let touched=false,raf=null;
+  ctl.addEventListener('start',()=>{touched=true;document.getElementById('hint').hidden=true;});
+  ctl.addEventListener('change',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=null;render();});});
+  new ResizeObserver(fit).observe(stage);
+  arma();fit();
+})();
+</script>
+</body>
+</html>
