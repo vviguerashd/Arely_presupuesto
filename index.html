@@ -122,7 +122,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);border-top:2px 
     <div class="eyebrow">Estudio Maderax · Propuesta · diciembre 2026</div>
     <h1>Muro de TV con lambrín y repisas</h1>
     <p>Arma tu muro: elige si quieres mueble flotante y luz en las repisas, y ve cómo cambia el modelo y el precio al momento. Gira el 3D con el dedo.</p>
-    <div class="ficha"><span>Para <b>Arely</b></span><span>Muro <b>348 × 221 cm</b></span><span>TV <b>65″</b></span><span>Vigencia <b>hasta 31 ene 2027</b></span></div>
+    <div class="ficha"><span>Para <b>Arely</b></span><span>Muro <b>349 × 226 cm</b></span><span>TV <b>65″</b></span><span>Vigencia <b>hasta 31 ene 2027</b></span></div>
   </section>
 
   <section class="config" aria-label="Configura tu muro">
@@ -174,11 +174,11 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);border-top:2px 
     <section>
       <h2>Medidas</h2>
       <div class="medidas">
-        <div><b>190 × 221</b><span>Panel de lambrín de piso a techo, centrado en el muro</span></div>
+        <div><b>190 × 156</b><span>Panel de lambrín desde 70 cm del piso hasta el techo, centrado en el muro</span></div>
         <div><b>6 × 60 cm</b><span>Repisas flotantes de 25 de fondo, tres por lado, pegadas al panel</span></div>
         <div><b>3 × 60 cm</b><span>Mueble flotante de 180 cm en tres módulos, centrado bajo la TV</span></div>
-        <div><b>19 cm</b><span>Margen libre en cada orilla del muro</span></div>
-        <div><b>≈ 4.2 m²</b><span>Superficie de lambrín del panel</span></div>
+        <div><b>19.5 cm</b><span>Margen libre en cada orilla del muro</span></div>
+        <div><b>≈ 3 m²</b><span>Superficie de lambrín del panel</span></div>
         <div><b>≈ 3.5 m²</b><span>Muro visible a los costados, para limewash</span></div>
       </div>
     </section>
@@ -237,7 +237,7 @@ footer{font-family:var(--mono);font-size:12px;color:var(--muted);border-top:2px 
 // ===== Datos de la cotización: lo único que se edita en el siguiente presupuesto =====
 const COT = {
   conceptos: {
-    panel:   {nombre:"Panel de lambrín WPC de piso a techo", detalle:"190 cm lineales × $1,460 · pegado al muro", importe:2774},
+    panel:   {nombre:"Panel de lambrín WPC hasta el techo", detalle:"190 cm lineales × $1,460 · pegado al muro", importe:2774},
     repisas: {nombre:"6 repisas flotantes de 60 × 25 cm", detalle:"MDF nogal 18 mm con barniz semimate, pegadas al panel · $563 c/u", importe:3378},
     lime:    {nombre:"Limewash en los costados del panel", detalle:"Área visible ≈ 3.5 m² · se cobra el mínimo de 5 m² × $86 · efecto limewash a dos tonos, aplicado a mano en cruz", importe:430},
     luz:     {nombre:"Luz LED cálida en las 6 repisas", detalle:"Perfil de silicona con LED, cable oculto detrás del panel y una sola clavija", importe:2091}
@@ -297,18 +297,18 @@ pinta();
   const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
   const fijos=new THREE.Group(),vars=new THREE.Group();S.add(fijos,vars);
   function box(g,w,h,d,x,y,z,m,sh=true){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x+w/2,y+h/2,z+d/2);b.castShadow=sh;b.receiveShadow=true;g.add(b);return b;}
-  const WW=3.48,H=2.21,Z=0.08;
+  const WW=3.49,H=2.20,Z=0.06,LB=0.70;
   const wall=M(0xeee9e1),wallLime=M(0xd8c2a0,{roughness:.97}),zoc=M(0x8a6240,{roughness:.6});
   const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');g.fillStyle='#d9cdb8';g.fillRect(0,0,256,256);g.strokeStyle='#c7b99f';g.lineWidth=3;g.strokeRect(0,0,256,256);
   const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(10,6);
-  const fl=new THREE.Mesh(new THREE.PlaneGeometry(6,3.6),new THREE.MeshStandardMaterial({map:tx,roughness:.6}));fl.rotation.x=-Math.PI/2;fl.position.set(1.74,0,1.6);fl.receiveShadow=true;fijos.add(fl);
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(6,3.6),new THREE.MeshStandardMaterial({map:tx,roughness:.6}));fl.rotation.x=-Math.PI/2;fl.position.set(1.745,0,1.6);fl.receiveShadow=true;fijos.add(fl);
   const muro=box(fijos,WW+0.3,H+Z,0.15,-0.15,0,-0.15,wall);
   box(fijos,0.15,H+Z,1.6,WW,0,0,M(0xe6e0d6));
   box(fijos,WW,Z,0.012,0,0,0,zoc,false);
   // panel de lambrín 190 cm centrado
   const PW=1.90,px=(WW-PW)/2,woods=[M(0xb58556,{roughness:.7}),M(0xae7f50,{roughness:.7}),M(0xba8b5c,{roughness:.7})];
-  box(fijos,PW,H,0.006,px,Z,0.012,M(0x7a5536),false);
-  let i=0;for(let x=px+0.006;x+0.026<=px+PW;x+=0.155/4,i++)box(fijos,0.026,H,0.012,x,Z,0.018,woods[i%3]);
+  box(fijos,PW,H+Z-LB,0.006,px,LB,0.012,M(0x7a5536),false);
+  let i=0;for(let x=px+0.006;x+0.026<=px+PW;x+=0.155/4,i++)box(fijos,0.026,H+Z-LB,0.012,x,LB,0.018,woods[i%3]);
   // TV 65"
   box(fijos,1.43,0.82,0.03,WW/2-0.715,1.0,0.03,M(0x0d0d0f,{roughness:.2,metalness:.3}));
   // repisas
